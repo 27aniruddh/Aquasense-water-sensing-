@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: "Inter", "Poppins", system-ui, -apple-system, sans-serif;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: "Poppins", "Inter", system-ui, -apple-system, sans-serif;
+  }
+}
+
+.glass-card {
+  @apply rounded-2xl border border-sky-200/70 bg-white/80 backdrop-blur-md shadow-glass
+         dark:border-sky-500/15 dark:bg-navy-900/75 dark:shadow-glass-dark;
+}
+
+.glass-pill {
+  @apply rounded-full border border-sky-200/70 bg-white/85 backdrop-blur-sm
+         dark:border-sky-500/20 dark:bg-slate-900/80;
+}
+
+/* Smooth water wave motion & gentle bubbles */
+@keyframes wave-slide {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes wave-slide-reverse {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+@keyframes bubble-rise {
+  0% { transform: translateY(0) scale(0.8); opacity: 0; }
+  20% { opacity: 0.65; }
+  85% { opacity: 0.5; }
+  100% { transform: translateY(-95px) scale(1.15); opacity: 0; }
+}
+
+@keyframes pulse-sonar {
+  0% { transform: translateY(0) scaleX(0.45); opacity: 0.9; }
+  100% { transform: translateY(100%) scaleX(1.15); opacity: 0; }
+}
+
+.animate-wave-slow {
+  animation: wave-slide 7s linear infinite;
+}
+
+.animate-wave-fast {
+  animation: wave-slide-reverse 4.8s linear infinite;
+}
+
+.animate-bubble {
+  animation: bubble-rise 4.5s ease-in infinite;
+}
+
+/* Honor OS and user-configured reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .animate-wave-slow,
+  .animate-wave-fast,
+  .animate-bubble,
+  .animate-bounce,
+  .animate-pulse,
+  .animate-ping {
+    animation: none !important;
+  }
+}
+
+[data-reduced-motion="true"] .animate-wave-slow,
+[data-reduced-motion="true"] .animate-wave-fast,
+[data-reduced-motion="true"] .animate-bubble,
+[data-reduced-motion="true"] .animate-bounce,
+[data-reduced-motion="true"] .animate-pulse,
+[data-reduced-motion="true"] .animate-ping {
+  animation: none !important;
+}
+
+[data-reduced-motion="true"] .ph-scale-marker {
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sensor-update { animation: sensor-update 360ms ease-out; }
+  @keyframes sensor-update {
+    from { transform: translateY(3px); color: #0891b2; opacity: .65; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+}
