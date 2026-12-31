@@ -7,6 +7,8 @@ It includes:
 - **Python FastAPI + SQLite (WAL) Backend** with WebSocket live broadcasting, authenticated ESP32 ingestion (`HTTP POST` and `WebSocket`), automatic database initialization, median/EMA filtering, smart alert hysteresis/cooldown, analytics, and CSV/PDF export.
 - **ESP32 Arduino Firmware** supporting Wi-Fi (upstream WebSocket + HTTP fallback + local HTTP/WS server + mDNS + SoftAP Captive Portal), Bluetooth Low Energy (GATT notifications with 20-byte chunk framing & reassembly), `Preferences` NVS persistence, and Serial CLI provisioning at 115200 baud.
 
+The Render-hosted dashboard, tank data, and API are publicly accessible without a login. Do not use this deployment for confidential telemetry.
+
 ---
 
 ## Project Folder Structure
